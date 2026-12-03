@@ -1,0 +1,34 @@
+name: patch-hero
+on:
+  push:
+    paths:
+      - 'patch/ready'
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply hero patch
+        run: |
+          node <<'NODE'
+          const fs = require('fs');
+          const p = 'lib/client.js';
+          const a = "    const style = document.createElement('style'); style.dataset.dshCodexStyle = PLUGIN_VERSION; style.textContent = CSS_TEXT; document.head.appendChild(style);";
+          const b = "    const heroStyle = document.createElement('style'); heroStyle.dataset.dshCodexHero = PLUGIN_VERSION; heroStyle.textContent = '.dsc-empty-hero{transition:opacity 150ms ease}body:has([data-trigger-menu]) .dsc-empty-hero{opacity:0;visibility:hidden;transition:opacity 120ms ease,visibility 0s linear 120ms}@media (prefers-reduced-motion:reduce){.dsc-empty-hero{transition:none}}'; document.head.appendChild(heroStyle);";
+          let s = fs.readFileSync(p, 'utf8');
+          if (s.includes('data-dsh-codex-hero')) { console.log('already patched'); process.exit(0); }
+          if (!s.includes(a)) throw new Error('anchor not found');
+          fs.writeFileSync(p, s.replace(a, a + '\n' + b));
+          console.log('patched');
+          NODE
+      - name: Verify and commit
+        run: |
+          node --check lib/client.js
+          rm -rf patch .github/workflows/patch-hero.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet || git commit -m "Hide empty-state hero while the + command menu is open"
+          git push
