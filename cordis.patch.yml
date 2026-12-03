@@ -1,0 +1,12 @@
+- insert:
+    - id: ui-skin-codex-style
+      name: 'dsh-codexui-style'
+    - id: codex-style-work-guidelines
+      name: 'dsh-codexui-style/behavior'
+      disabled: true
+    - id: codex-style-navigation
+      name: 'dsh-codexui-style/navigation'
+      disabled: false
+    - id: codex-style-image-annotations
+      name: 'dsh-codexui-style/image-annotations'
+      disabled: false

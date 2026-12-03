@@ -1,0 +1,11 @@
+{
+  "id": "codex-style",
+  "name": "Codex Style",
+  "tagline": "随 DSH 外观设置切换的 Codex 风格深浅色界面",
+  "package": "dsh-codexui-style",
+  "bodyAttr": "data-dsh-codex-style",
+  "accent": "#0285ff",
+  "wiring": {
+    "id": "ui-skin-codex-style"
+  }
+}

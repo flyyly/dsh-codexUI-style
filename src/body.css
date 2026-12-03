@@ -1,0 +1,181 @@
+/* 本文件只在正文子组件实际启用时挂载；不覆盖宿主 Markdown 与工具内容。 */
+/* 第 134 轮：颜色默认值放在正文开关自身作用域，不依赖主外壳开关。 */
+body[data-dsc-codex-body] {
+  --dsc-body-muted: #9e9e9e;
+  --dsc-body-running: #6b6b6b;
+  --dsc-body-shimmer: #fcfcfc;
+  --dsc-body-turn: #7f7f7f;
+}
+body[data-dsh-codex-style][data-dsc-color-scheme="light"][data-dsc-codex-body] {
+  --dsc-body-muted: #898989;
+  --dsc-body-running: #ababab;
+  --dsc-body-shimmer: #505050;
+  --dsc-body-turn: #898989;
+}
+body[data-dsh-codex-style][data-dsc-color-scheme="light"][data-dsc-codex-body] .dsc-body-turn__divider { background: #ededed; }
+body[data-dsc-codex-body] [data-chat-flow] {
+  --dsc-body-images: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2016%2016'%20fill%3D'none'%20stroke%3D'black'%20stroke-width%3D'1.1'%20stroke-linecap%3D'round'%20stroke-linejoin%3D'round'%3E%3Cpath%20d%3D'm6.2%204.6.4-2A1.5%201.5%200%200%201%208.4%201.5l4.9%201a1.5%201.5%200%200%201%201.2%201.8l-1%204.9a1.5%201.5%200%200%201-1.8%201.2l-.7-.1'%2F%3E%3Cg%20transform%3D'rotate(-12%206.1%209.7)'%3E%3Crect%20x%3D'1.7'%20y%3D'5.3'%20width%3D'8.9'%20height%3D'8.7'%20rx%3D'1.7'%2F%3E%3Cpath%20d%3D'm2%2011.9%202.6-2.4%202.2%201.7%201.5-1.4%202.1%202.1'%2F%3E%3Ccircle%20cx%3D'4.3'%20cy%3D'7.8'%20r%3D'.65'%20fill%3D'black'%20stroke%3D'none'%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+  --dsc-body-pencil: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m2 14 1.5-5.1L10.9 1.5a1.6 1.6 0 0 1 2.3 0l1.1 1.1a1.6 1.6 0 0 1 0 2.3L6.9 12.3 2 14Zm7.8-11.4 3.4 3.4M3.5 8.9l3.4 3.4' fill='none' stroke='black' stroke-width='1.15' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --dsc-body-terminal: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='1.5' y='1.5' width='13' height='13' rx='2.2' fill='none' stroke='black' stroke-width='1.15'/%3E%3Cpath d='m4.4 5.2 2.2 2.3-2.2 2.3m4.1.2h2.8' fill='none' stroke='black' stroke-width='1.15' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+/* 下方正文已由宿主保留 16px 间隔，回合头不再额外叠加下边距。 */
+body[data-dsc-codex-body] .dsc-body-turn { margin: 12px 0 0; color: var(--dsc-body-turn); font-size: 13px; line-height: 22px; }
+body[data-dsc-codex-body] .dsc-body-turn__status { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; border: 0; overflow: hidden; white-space: nowrap; clip-path: inset(50%); }
+body[data-dsc-codex-body] .dsc-body-turn__label { display: inline-flex; align-items: center; gap: 7px; padding: 0; border: 0; background: none; color: inherit; font: inherit; font-variant-numeric: tabular-nums; cursor: pointer; }
+body[data-dsc-codex-body] .dsc-body-turn__label:disabled { opacity: 1; cursor: default; }
+body[data-dsc-codex-body] .dsc-body-turn__label:enabled:hover { color: var(--dsc-body-shimmer); }
+body[data-dsc-codex-body] .dsc-body-turn__label:focus-visible { outline: 1px solid #aaa; outline-offset: 4px; border-radius: 3px; }
+body[data-dsc-codex-body] .dsc-body-turn__label svg { opacity: 0; transition: transform 160ms ease, opacity 120ms ease; }
+body[data-dsc-codex-body] .dsc-body-turn__label:is(:hover, :focus-visible) svg { opacity: 1; }
+body[data-dsc-codex-body] .dsc-body-turn__label[aria-expanded="true"] svg { transform: rotate(180deg); }
+body[data-dsc-codex-body] .dsc-body-turn__divider { height: 1px; background: #ffffff12; margin-top: 9px; }
+/* 没有真实回合头时保留底部状态，避免连接/加载阶段丢失运行提示。 */
+body[data-dsc-codex-body] :is([data-chat-flow], [data-slot="conversation.chat.flow"]):has(.dsc-body-turn[data-dsc-body-running]) > [data-chat-running] { display: none; }
+/* 思考不显示前导图标和摘要，展开时沿用宿主实时或已完成的正文。 */
+body[data-dsc-codex-body] [data-process-activity="thinking"] [data-step-process-icon],
+body[data-dsc-codex-body] [data-chat-flow] [data-variant="think"] [data-disclosure-row] > :first-child { display: none; }
+body[data-dsc-codex-body] [data-chat-flow] [data-variant="think"] [data-disclosure-row] > span:last-child > span:first-child > span:not(:first-child) { display: none; }
+body[data-dsc-codex-body] [data-process-activity="thinking"]:has(> [data-shimmer]) > [data-shimmer] { display: none; }
+body[data-dsc-codex-body] [data-process-activity="thinking"]:has(> [data-shimmer])::after { content: '正在思考'; color: transparent; background: linear-gradient(105deg, var(--dsc-body-running) 42%, var(--dsc-body-shimmer) 50%, var(--dsc-body-running) 58%); background-clip: text; background-size: 250% 100%; animation: dsc-body-thinking 2s linear infinite; }
+/* 灰色正文操作行；失败/停止颜色及详情内容沿用宿主。 */
+body[data-dsc-codex-body] [data-process-activity],
+body[data-dsc-codex-body] [data-chat-flow] :is([data-variant="bash"], [data-tool]) { color: var(--dsc-body-muted); }
+/* 已完成“已使用…”等 others 行：宿主 GenericCommandCard 完成态为 data-state="ok"。 */
+body[data-dsc-codex-body] [data-chat-flow] :is([data-variant="bash"], [data-variant="edit"], [data-variant="write"], [data-variant="others"])[data-state="ok"] { color: var(--dsc-body-muted); }
+/* 运行中：宿主工具用已有 data-state="running"；活动行退回检测内部 data-shimmer，均为宿主既有属性。 */
+body[data-dsc-codex-body] [data-process-activity]:has([data-shimmer]),
+body[data-dsc-codex-body] [data-chat-flow] :is([data-variant], [data-tool])[data-state="running"],
+body[data-dsc-codex-body] [data-chat-flow] :is([data-variant], [data-tool]):has([data-shimmer]) { color: var(--dsc-body-running); }
+/* 已完成行悬停/键盘焦点文字转亮；运行行不参与，保持运行灰。 */
+body[data-dsc-codex-body] [data-process-activity]:not([data-state="running"]):not(:has([data-shimmer])):is(:hover, :focus-visible),
+body[data-dsc-codex-body] [data-chat-flow] :is([data-variant], [data-tool]):not([data-state="running"]):not(:has([data-shimmer])):is(:hover, :focus-visible) { color: var(--dsc-body-shimmer); }
+body[data-dsc-codex-body] [data-process-activity] { width: fit-content; max-width: 100%; gap: 7px; text-align: left; }
+body[data-dsc-codex-body] [data-process-activity] > span:first-child { display: contents; }
+body[data-dsc-codex-body] [data-step-process-icon],
+body[data-dsc-codex-body] [data-step-process-chevron] { position: static; flex: none; transform: none !important; }
+body[data-dsc-codex-body] [data-step-process-icon] { opacity: 1 !important; }
+body[data-dsc-codex-body] [data-step-process-icon] { width: 16px; height: 16px; }
+body[data-dsc-codex-body] [data-step-process-chevron] { order: 3; width: 12px; height: 12px; margin-left: 0; opacity: 0 !important; transition: opacity 120ms ease; }
+body[data-dsc-codex-body] [data-process-activity]:is(:hover, :focus-visible) [data-step-process-chevron] { opacity: 1 !important; }
+body[data-dsc-codex-body] [data-process-activity] > [data-shimmer] { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* 通用工具（包括 ops_bash 等别名）统一使用终端；编辑/写入仍使用铅笔。 */
+body[data-dsc-codex-body] [data-process-activity="commands"] [data-step-process-icon],
+body[data-dsc-codex-body] [data-process-activity="tools"] [data-step-process-icon],
+body[data-dsc-codex-body] [data-chat-flow] :is([data-variant="bash"], [data-variant="others"]):is([data-sample], [data-tool]) { --dsc-body-icon: var(--dsc-body-terminal); }
+body[data-dsc-codex-body] [data-process-activity="edit"] [data-step-process-icon],
+body[data-dsc-codex-body] [data-process-activity="write"] [data-step-process-icon],
+body[data-dsc-codex-body] [data-chat-flow] :is([data-variant="edit"], [data-variant="write"])[data-tool] { --dsc-body-icon: var(--dsc-body-pencil); }
+/* read_image 的专用工具行和图像分组；普通 read 文件行继续使用宿主图标。 */
+body[data-dsc-codex-body] [data-process-activity="readImage"] [data-step-process-icon],
+body[data-dsc-codex-body] [data-chat-flow] [data-tool]:is([data-tool="read_image"], [data-tool="ops_read_image"]) { --dsc-body-icon: var(--dsc-body-images); }
+body[data-dsc-codex-body] :is([data-process-activity="commands"], [data-process-activity="edit"], [data-process-activity="write"], [data-process-activity="tools"], [data-process-activity="readImage"]) [data-step-process-icon],
+body[data-dsc-codex-body] [data-chat-flow] :is([data-variant="edit"], [data-variant="write"], [data-variant="bash"], [data-variant="others"], [data-tool="read_image"], [data-tool="ops_read_image"])[data-tool] [data-disclosure-row] > :first-child,
+body[data-dsc-codex-body] [data-chat-flow] [data-sample="bash"] > span:first-child { position: relative; width: 16px; min-width: 16px; height: 16px; }
+body[data-dsc-codex-body] :is([data-process-activity="commands"], [data-process-activity="edit"], [data-process-activity="write"], [data-process-activity="tools"], [data-process-activity="readImage"]) [data-step-process-icon] > *,
+body[data-dsc-codex-body] [data-chat-flow] :is([data-variant="edit"], [data-variant="write"], [data-variant="bash"], [data-variant="others"], [data-tool="read_image"], [data-tool="ops_read_image"])[data-tool] [data-disclosure-row] > :first-child > *,
+body[data-dsc-codex-body] [data-chat-flow] [data-sample="bash"] > span:first-child > * { visibility: hidden; }
+body[data-dsc-codex-body] :is([data-process-activity="commands"], [data-process-activity="edit"], [data-process-activity="write"], [data-process-activity="tools"], [data-process-activity="readImage"]) [data-step-process-icon]::before,
+body[data-dsc-codex-body] [data-chat-flow] :is([data-variant="edit"], [data-variant="write"], [data-variant="bash"], [data-variant="others"], [data-tool="read_image"], [data-tool="ops_read_image"])[data-tool] [data-disclosure-row] > :first-child::before,
+body[data-dsc-codex-body] [data-chat-flow] [data-sample="bash"] > span:first-child::before { content: ''; position: absolute; inset: 0; background: currentColor; mask: var(--dsc-body-icon) center / 16px 16px no-repeat; }
+/* 原生前导箭头移至右侧；只在悬停或键盘焦点时显示，点击展开后移出也隐藏。 */
+body[data-dsc-codex-body] [data-chat-flow] [data-tool] [data-disclosure-row] > :first-child > svg { display: none; }
+body[data-dsc-codex-body] [data-chat-flow] [data-tool] [data-disclosure-row] > :first-child > span:first-child { opacity: 1 !important; transform: none !important; }
+body[data-dsc-codex-body] [data-chat-flow] :is([data-tool], [data-variant="think"]) [data-disclosure-row][data-expandable],
+body[data-dsc-codex-body] [data-chat-flow] [data-sample="bash"][data-expandable] { position: relative; padding-right: 18px; }
+body[data-dsc-codex-body] [data-chat-flow] :is([data-tool], [data-variant="think"]) [data-disclosure-row][data-expandable]::after,
+body[data-dsc-codex-body] [data-chat-flow] [data-sample="bash"][data-expandable]::after { content: ''; position: absolute; right: 3px; top: 8px; width: 5px; height: 5px; border-right: 1px solid currentColor; border-bottom: 1px solid currentColor; transform: rotate(45deg); opacity: 0; transition: transform 160ms ease, opacity 120ms ease; }
+body[data-dsc-codex-body] [data-chat-flow] :is([data-tool], [data-variant="think"]) [data-disclosure-row][data-expandable]:is(:hover, :focus-visible, :has(:focus-visible))::after,
+body[data-dsc-codex-body] [data-chat-flow] [data-sample="bash"][data-expandable]:is(:hover, :focus-visible, :has(:focus-visible))::after { opacity: 1; }
+body[data-dsc-codex-body] [data-chat-flow] :is([data-tool], [data-variant="think"]) [data-disclosure-row][data-expandable][aria-expanded="true"]::after,
+body[data-dsc-codex-body] [data-chat-flow] [data-sample="bash"][data-expandable][aria-expanded="true"]::after { transform: rotate(225deg); }
+/* 沿用原生 TextShimmer 的无障碍隐藏副本，只重设灰色高光的扫过方式。 */
+body[data-dsc-codex-body] [data-chat-flow] [data-shimmer] > [aria-hidden="true"] { position: absolute; inset: 0; overflow: hidden; pointer-events: none; mask: none; }
+body[data-dsc-codex-body] [data-chat-flow] [data-shimmer] > [aria-hidden="true"] > span { position: absolute; inset: 0; width: auto; color: var(--dsc-body-shimmer); transform: none; mask-image: linear-gradient(105deg, transparent 42%, #000 50%, transparent 58%); mask-size: 250% 100%; animation: dsc-body-light 2s linear infinite; }
+body[data-dsc-codex-body] [data-chat-flow] [data-shimmer] > [aria-hidden="true"] > span > span { transform: none; animation: none; }
+body[data-dsc-codex-body] [data-process-activity][aria-expanded="true"] > [data-shimmer]:not([data-dsc-body-tool-intro="entering"]) > [aria-hidden="true"] { display: none; }
+@keyframes dsc-body-light { from { mask-position: 130% 0; } to { mask-position: -30% 0; } }
+@keyframes dsc-body-thinking { from { background-position: 130% 0; } to { background-position: -30% 0; } }
+/* 通用披露保持原淡入，命令组和工具详情的展开由正文组件按实际高度执行。 */
+body[data-dsc-codex-body] [data-chat-flow] [data-disclosure-header]:not([data-tool] *) + * { animation: dsc-body-reveal 180ms cubic-bezier(.2,.8,.2,1) both; }
+@keyframes dsc-body-reveal { from { opacity: 0; transform: translateY(-3px); } to { opacity: 1; transform: translateY(0); } }
+/* 只在工具标题的宿主高光副本上移动固定渐变，图标、箭头、详情和布局保持原位。 */
+body[data-dsc-codex-body] [data-chat-flow] :is([data-tool] [data-disclosure-row], [data-sample="bash"], [data-process-activity]:not([data-process-activity="thinking"])) > [data-shimmer]:not([data-dsc-body-tool-intro="entering"]) > [aria-hidden="true"] > span {
+  mask-image: linear-gradient(90deg, transparent 75%, #000 96%, transparent 100%);
+  mask-size: 100% 100%;
+  animation: dsc-body-tool-sweep 4s linear var(--dsc-body-tool-sweep-delay, 0s) infinite backwards;
+}
+body[data-dsc-codex-body] [data-chat-flow] :is([data-tool] [data-disclosure-row], [data-sample="bash"], [data-process-activity]:not([data-process-activity="thinking"])) > [data-shimmer]:not([data-dsc-body-tool-intro="entering"]) > [aria-hidden="true"] > span > span {
+  animation: dsc-body-tool-highlight 4s linear var(--dsc-body-tool-sweep-delay, 0s) infinite backwards;
+}
+body[data-dsc-codex-body] [data-shimmer][data-dsc-body-tool-intro="shown"] { --dsc-body-tool-sweep-delay: 3100ms; }
+/* 首显的文字柔边和高光共用同一条时间线，亮带前方的文字保持隐藏。 */
+body[data-dsc-codex-body] [data-chat-flow] [data-shimmer][data-dsc-body-tool-intro="entering"],
+body[data-dsc-codex-body] [data-chat-flow] [data-shimmer][data-dsc-body-tool-intro="entering"] > [aria-hidden="true"] > span {
+  mask-size: 230% 100%;
+  mask-repeat: no-repeat;
+  animation: dsc-body-tool-entrance 900ms linear both;
+}
+body[data-dsc-codex-body] [data-chat-flow] [data-shimmer][data-dsc-body-tool-intro="entering"] {
+  mask-image: linear-gradient(90deg, #000 49%, transparent 50.5%);
+}
+body[data-dsc-codex-body] [data-chat-flow] [data-shimmer][data-dsc-body-tool-intro="entering"] > [aria-hidden="true"] > span {
+  mask-image: linear-gradient(90deg, transparent 43.5%, #000 48.4%, transparent 50.5%);
+}
+body[data-dsc-codex-body] [data-chat-flow] [data-shimmer][data-dsc-body-tool-intro="entering"] > [aria-hidden="true"] > span > span {
+  animation: none;
+}
+@keyframes dsc-body-tool-entrance {
+  from { mask-position: 100% 0; }
+  to { mask-position: 0% 0; }
+}
+@keyframes dsc-body-tool-sweep {
+  from { transform: translateX(-100%); }
+  22.5%, to { transform: translateX(25%); }
+}
+@keyframes dsc-body-tool-highlight {
+  from { transform: translateX(100%); }
+  22.5%, to { transform: translateX(-25%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  body[data-dsc-codex-body] [data-chat-flow] [data-shimmer][data-dsc-body-tool-intro="entering"] { animation: none; mask-image: none; }
+}
+/* 正文流式平滑：脚本把正文容器裁到光标所在行，只露出已揭示的部分。 */
+body[data-dsc-codex-body] .dsc-body-smooth-clip { position: relative; overflow: hidden; overflow-anchor: none; }
+/* 容器整体裁剪时子块保持自然高度，避免被 flex 收缩压扁或改变换行。 */
+body[data-dsc-codex-body] .dsc-body-smooth-clip > * { flex: 0 0 auto; }
+/* 代码块与无法逐字定位的媒体降级为整块淡入。 */
+body[data-dsc-codex-body] .dsc-body-smooth-fade { animation: dsc-body-smooth-in 200ms cubic-bezier(.2,.8,.2,1) both; }
+@keyframes dsc-body-smooth-in { from { opacity: 0; } to { opacity: 1; } }
+/* 柔边留在正文内部，自动随宿主尾随滚动；祖先滚动区负责裁剪。 */
+body[data-dsc-codex-body] .dsc-body-edge-viewport {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 0;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+}
+body[data-dsc-codex-body] .dsc-body-edge {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  will-change: transform;
+  border-radius: 2px;
+  background: none;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 14px);
+  mask-image: linear-gradient(90deg, transparent 0, #000 14px);
+}
+@media (prefers-reduced-motion: reduce) {
+  body[data-dsc-codex-body] [data-chat-flow] [data-shimmer] > [aria-hidden="true"] { display: none; }
+  body[data-dsc-codex-body] [data-process-activity="thinking"]::after { animation: none !important; color: var(--dsc-body-running) !important; background: none !important; }
+  body[data-dsc-codex-body] [data-chat-flow] [data-disclosure-header]:not([data-tool] *) + * { animation: none !important; }
+  body[data-dsc-codex-body] .dsc-body-smooth-fade { animation: none !important; }
+  body[data-dsc-codex-body] .dsc-body-turn__label svg,
+  body[data-dsc-codex-body] [data-step-process-chevron],
+  body[data-dsc-codex-body] [data-chat-flow] [aria-expanded]::after { transition: none; }
+}

@@ -1,0 +1,229 @@
+/* 自研界面令牌；尺寸与色值参考界面测量。来源说明见 THIRD_PARTY_NOTICES.md。 */
+
+:root {
+  /* ---- 间距 ---- */
+  --cx-spacing: 4px;
+  --cx-space-1: 4px;
+  --cx-space-2: 8px;
+  --cx-space-3: 12px;
+  --cx-space-4: 16px;
+  --cx-space-5: 20px;
+  --cx-space-6: 24px;
+  --cx-space-8: 32px;
+
+  /* ---- 圆角阶梯 ---- */
+  --cx-radius-2xs: 2px;
+  --cx-radius-xs: 4px;
+  --cx-radius-sm: 6px;
+  --cx-radius-md: 8px;
+  --cx-radius-lg: 10px;
+  --cx-radius-xl: 12px;
+  --cx-radius-2xl: 16px;
+  --cx-radius-3xl: 20px;
+  --cx-radius-4xl: 24px;
+  --cx-radius-composer: 24px;
+  --cx-radius-full: 9999px;
+
+  /* ---- 暗色面（第 134 轮按新版 Codex 默认主题：导航/顶栏 #0f0f0f、侧栏 #101010、对话区 #111111） ---- */
+  --cx-window: #0f0f0f;
+  --cx-sidebar: #101010;
+  --cx-surface: #111111;
+  --cx-thread: #171717;
+  --cx-nested: #212121;
+  --cx-elevated: #282828;
+  --cx-summary: #2d2d2d;
+  --cx-hover: rgba(255, 255, 255, 0.045);
+  --cx-active: rgba(255, 255, 255, 0.08);
+
+  /* ---- 边框 ---- */
+  --cx-border-l1: rgba(255, 255, 255, 0.08);
+  --cx-border-l2: rgba(255, 255, 255, 0.04);
+  --cx-border-l3: rgba(255, 255, 255, 0.16);
+  --cx-border-strong: rgba(255, 255, 255, 0.16);
+  /* 侧栏分割线：静态按 2026-11-06 Codex 截图取 #212121；悬停/拖拽保留原加深加粗。 */
+  --cx-sidebar-divider: #212121;
+  --cx-sidebar-divider-hover: #535353;
+  /* 外框：Codex 截图在 150% 缩放下为 1 设备像素 #191919；0.667px × 1.5 = 1 设备像素。 */
+  --cx-frame-line: #191919;
+  --cx-frame-line-width: 0.667px;
+  --cx-frame-radius: 16px;
+
+  /* ---- 文本 ---- */
+  --cx-text: #fcfcfc;
+  --cx-text-2: rgba(255, 255, 255, 0.7);
+  --cx-text-3: rgba(255, 255, 255, 0.5);
+  --cx-text-4: rgba(255, 255, 255, 0.32);
+  --cx-text-inverse: #0d0d0d;
+
+  /* ---- 第 134 轮侧栏/导航语义色（只落在自有侧栏与 rail，不外扩菜单） ---- */
+  --cx-nav-icon: #7f7f7f;
+  --cx-sidebar-text: #d8d8d8;
+  --cx-sidebar-muted: #7f7f7f;
+  --cx-sidebar-selected: #212121;
+
+  /* ---- 强调 / 状态 ---- */
+  --cx-accent: #0285ff;
+  --cx-accent-soft: #339cff;
+  --cx-link: #9bc8f8;
+  --cx-focus: #339cff;
+  --cx-success: #40c977;
+  --cx-danger: #ff6764;
+  --cx-warning: #ff8549;
+  --cx-attention: #3a83f7;
+
+  /* ---- diff ---- */
+  --cx-diff-add-bg: rgba(64, 201, 119, 0.23);
+  --cx-diff-del-bg: rgba(255, 103, 100, 0.23);
+  --cx-diff-add-mark: #40c977;
+  --cx-diff-del-mark: #ff6764;
+
+  /* ---- 字体 ---- */
+  --cx-font-sans: -apple-system, system-ui, "Segoe UI", sans-serif;
+  --cx-font-mono: ui-monospace, "SFMono-Regular", "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+
+  /* ---- 字号 / 行高 ---- */
+  --cx-text-xs: 12px;
+  --cx-text-sm: 14px;
+  --cx-text-md: 16px;
+  --cx-text-lg: 18px;
+  --cx-leading-xs: 16px;
+  --cx-leading-sm: 22px;
+  --cx-leading-md: 24px;
+  --cx-leading-lg: 28px;
+
+  /* ---- 字重 ---- */
+  --cx-weight-regular: 400;
+  --cx-weight-medium: 500;
+  --cx-weight-semibold: 600;
+  --cx-weight-bold: 700;
+  --cx-weight-shell: 445; /* 外壳专用非标准字重 */
+
+  /* ---- 动效 ---- */
+  --cx-dur-fast: 120ms;
+  --cx-dur: 150ms;
+  --cx-dur-relaxed: 300ms;
+  --cx-ease: ease;
+  --cx-ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --cx-ease-scroll: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* ---- 布局几何 ----
+     以真实 Codex 窗口截图（1988×1292 @1.5x）实测回填：
+     侧栏 288、标题栏 44、输入栈 710，详见 02-开发日志 第 10 轮。 */
+  --cx-titlebar-h: 44px;
+  --cx-rail-w: 52px;
+  --cx-sidebar-w: 288px;
+  --cx-thread-max: 768px;
+  --cx-right-w: 667px;
+  --cx-header-h: 48px;
+  --cx-row-h: 30px;
+  --cx-control-h: 28px;
+  --cx-send-h: 32px;
+  --cx-composer-stack-w: 768px; /* 2026-10-25 用户截图：左右各 16px，卡片 736 */
+  --cx-composer-h: 98px;
+  --cx-picker-h: 38px;
+
+  /* ---- 输入区实测色（真实截图取色） ---- */
+  --cx-picker-fill: #282828;
+  --cx-composer-fill: #2b2b2b;
+
+  /* ---- 应用视口 ----
+     真实 DSH 窗口截图 1988×1292（Windows 150% 缩放）换算为 1325×861 CSS。
+     原型按此尺寸渲染，各栏占比才与真实界面一致（旧 1600 视口下主区偏宽）。 */
+  --cx-app-w: 1325px;
+  --cx-app-h: 861px;
+
+  /* ---- 推理强度选择器 ----
+     尺寸/颜色按用户真实 Codex 录屏帧实测（1992×1296 @1.503x）。 */
+  --cx-reasoning-w: 255px;
+  --cx-reasoning-snap-dur: 140ms; /* 第 20 轮节点切换过渡，待用户验收 */
+  --cx-reasoning-fx-dur: 180ms;
+  --cx-reasoning-text-dur: 220ms;
+  /* 第 23 轮按用户新设计口径增强流速，两个亮带错速运行。 */
+  --cx-reasoning-flow-dur: 2.8s;
+  --cx-reasoning-bloom-dur: 4.2s;
+  --cx-reasoning-blue: #4c9bfe;
+  --cx-reasoning-track: #3e3e3e;
+  /* 第 22 轮：新录屏 100/660/900/1120 帧取色，深底与两种柔亮色分层。 */
+  --cx-reasoning-violet: #5134ad;
+  --cx-reasoning-purple: #844fcc;
+  --cx-reasoning-max-blue: #3a4ebd;
+  --cx-reasoning-max-glow: #bd8dff;
+  --cx-reasoning-max-ice: #adaaff;
+  --cx-reasoning-max-text: #b98cff;
+  --cx-reasoning-title: #4c9bfe;
+  /* 浮层/菜单底色：真实录屏帧取色 rgb(45,45,45) */
+  --cx-popover-fill: #2d2d2d;
+
+  /* ---- 阴影 ---- */
+  --cx-shadow-sm: 0 1px 2px -1px rgb(0 0 0 / 0.08);
+  --cx-shadow-md: 0 2px 4px -1px rgb(0 0 0 / 0.08);
+  --cx-shadow-lg: 0 4px 8px -2px rgb(0 0 0 / 0.1);
+  --cx-shadow-xl: 0 8px 16px -4px rgb(0 0 0 / 0.12);
+  --cx-shadow-2xl: 0 16px 32px -8px rgb(0 0 0 / 0.19);
+  --cx-composer-shadow:
+    0 0 0 0.5px var(--cx-border-strong),
+    0 3px 7.5px rgb(0 0 0 / 0.04),
+    0 0 20px rgb(0 0 0 / 0.05);
+
+  /* ---- z 轴 ---- */
+  --cx-z-ground: 0;
+  --cx-z-panel: 10;
+  --cx-z-floating: 20;
+  --cx-z-drawer: 40;
+  --cx-z-popover: 50;
+  --cx-z-overlay: 70;
+}
+
+/* 浅色只覆盖颜色令牌；深色原值、几何与动效保持不变。
+   data-dsc-color-scheme 由宿主主题状态同步，不通过滤镜改变图像内容。 */
+body[data-dsh-codex-style][data-dsc-color-scheme="light"] {
+  --cx-window: #f3f3f3;
+  --cx-sidebar: #fbfbfb;
+  --cx-surface: #fff;
+  --cx-thread: #fff;
+  --cx-nested: #f5f5f5;
+  --cx-elevated: #fff;
+  --cx-summary: #f3f3f3;
+  --cx-hover: rgba(0, 0, 0, 0.045);
+  --cx-active: rgba(0, 0, 0, 0.065);
+  --cx-border-l1: rgba(0, 0, 0, 0.12);
+  --cx-border-l2: rgba(0, 0, 0, 0.055);
+  --cx-border-l3: rgba(0, 0, 0, 0.18);
+  --cx-border-strong: rgba(0, 0, 0, 0.10);
+  --cx-sidebar-divider: #e9e9e9;
+  --cx-sidebar-divider-hover: #c6c6c6;
+  --cx-frame-line: #dedede;
+  --cx-text: #0d0d0d;
+  --cx-text-2: #505050;
+  --cx-text-3: #898989;
+  --cx-text-4: #ababab;
+  --cx-text-inverse: #fff;
+  --cx-nav-icon: #898989;
+  --cx-sidebar-text: #303030;
+  --cx-sidebar-muted: #898989;
+  --cx-sidebar-selected: #eee;
+  --cx-accent: #2b68cb;
+  --cx-accent-soft: #2b68cb;
+  --cx-link: #2867bc;
+  --cx-focus: #2b68cb;
+  --cx-success: #17834a;
+  --cx-danger: #c93634;
+  --cx-warning: #dd5512;
+  --cx-attention: #2b68cb;
+  --cx-diff-add-bg: rgba(64, 201, 119, 0.14);
+  --cx-diff-del-bg: rgba(255, 103, 100, 0.12);
+  --cx-diff-add-mark: #17834a;
+  --cx-diff-del-mark: #c93634;
+  --cx-picker-fill: #f3f3f3;
+  --cx-composer-fill: #fff;
+  --cx-reasoning-blue: #2b68cb;
+  --cx-reasoning-track: #e5e4e4;
+  --cx-reasoning-title: #2b68cb;
+  --cx-reasoning-max-text: #7744c4;
+  --cx-popover-fill: #fff;
+  --cx-shadow-2xl: 0 8px 24px rgb(0 0 0 / 0.10);
+  --cx-composer-shadow:
+    0 0 0 0.5px #ededed,
+    0 3px 7.5px rgb(0 0 0 / 0.025),
+    0 0 20px rgb(0 0 0 / 0.035);
+}

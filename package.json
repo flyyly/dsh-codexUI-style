@@ -1,0 +1,87 @@
+{
+  "name": "dsh-codexui-style",
+  "version": "0.4.0",
+  "description": "Codex 风格 DSH 界面插件，内置 SSH 远程项目与归档聊天管理",
+  "type": "module",
+  "main": "lib/host.js",
+  "exports": {
+    ".": "./lib/host.js",
+    "./client": "./lib/client.js",
+    "./behavior": "./lib/behavior.js",
+    "./behavior/locale/*.json": "./locale/behavior/*.json",
+    "./body": "./lib/body.js",
+    "./body/locale/*.json": "./locale/body/*.json",
+    "./header": "./lib/header.js",
+    "./header/locale/*.json": "./locale/header/*.json",
+    "./navigation": "./lib/navigation.js",
+    "./navigation/locale/*.json": "./locale/navigation/*.json",
+    "./image-annotations": "./lib/image-annotations.js",
+    "./image-annotations/locale/*.json": "./locale/image-annotations/*.json",
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "build": "node scripts/build-engine.mjs",
+    "test": "node --check lib/host.js && node --check lib/client.js && node --check lib/ssh-host.js && node --check lib/data-host.js && node --check lib/ssh-engine.cjs"
+  },
+  "files": [
+    "lib",
+    "cordis.patch.yml",
+    "skin.json",
+    "prompts",
+    "locale",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md",
+    "THIRD_PARTY_NOTICES.md",
+    "docs/conversation-view-integration.md",
+    "install.cmd",
+    "scripts/install.mjs",
+    "scripts/rollback.mjs",
+    "licenses"
+  ],
+  "license": "MIT",
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-theme",
+        "@deepseek-ai/dsh-client-ui-sidebar",
+        "@deepseek-ai/dsh-client-ui-workspace",
+        "@deepseek-ai/dsh-client-ui-conversation",
+        "@deepseek-ai/dsh-client-ui-model-selection",
+        "@deepseek-ai/dsh-client-ui-permission-presets",
+        "@deepseek-ai/dsh-client-ui-settings-general",
+        "@deepseek-ai/dsh-client-ui-plugin-manager",
+        "@deepseek-ai/dsh-client-ui-sidebar-right"
+      ]
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/flyyly/dsh-codexUI-style.git"
+  },
+  "homepage": "https://github.com/flyyly/dsh-codexUI-style#readme",
+  "bugs": {
+    "url": "https://github.com/flyyly/dsh-codexUI-style/issues"
+  },
+  "engines": {
+    "node": ">=20",
+    "dsh": "*"
+  },
+  "devDependencies": {
+    "@deepseek-ai/cordis": "4.0.5",
+    "js-yaml": "4.3.2",
+    "esbuild": "0.28.2",
+    "ssh2": "1.17.0",
+    "zod": "4.6.7",
+    "diff": "9.0.0"
+  },
+  "displayName": "dsh-codexUI-style"
+}
